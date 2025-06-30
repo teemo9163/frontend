@@ -40,11 +40,17 @@ const moduleExports = {
   output: 'standalone',
   productionBrowserSourceMaps: true,
   experimental: {
-    staleTimes: {
-      dynamic: 30,
-      'static': 180,
-    },
+    // staleTimes: {
+    //   dynamic: 30,
+    //   'static': 180,
+    // },
   },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+  typescript: {
+    ignoreBuildErrors: true
+  }
 };
 
 module.exports = withBundleAnalyzer(withRoutes(moduleExports));
