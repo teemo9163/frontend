@@ -83,6 +83,7 @@ const NetworkLogo = ({ isCollapsed, onClick, className }: Props) => {
         display={{ base: 'none', lg: isCollapsed === false ? 'none' : 'block', xl: isCollapsed ? 'block' : 'none' }}
         style={ iconStyle }
       />
+      <span style={{marginLeft: '10px', fontWeight: 'bold'}}>CNC</span>
     </Box>
   );
 };
