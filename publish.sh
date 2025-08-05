@@ -1,8 +1,8 @@
 #!/bin/bash
-rm -rf /D/Work/blockscout-frontend-dist/dist/*
-cp -rf ./.next/standalone /D/Work/blockscout-frontend-dist/dist/
-cp -rf ./public /D/Work/blockscout-frontend-dist/dist/standalone/
-cp -rf ./.next/static /D/Work/blockscout-frontend-dist/dist/standalone/.next/
+rm -rf /D/Work/frontend-dist/standalone
+cp -rf ./.next/standalone /D/Work/frontend-dist/
+cp -rf ./public /D/Work/frontend-dist/standalone/
+cp -rf ./.next/static /D/Work/frontend-dist/standalone/.next/
 
 echo "Press any key to exit..."
 read -n 1 -s
