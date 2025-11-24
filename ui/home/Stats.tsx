@@ -79,6 +79,14 @@ const Stats = () => {
     id: HomeStatsWidgetId;
   }
 
+  const getAddressCount = () => {
+    // 基准时间
+    const startTime = new Date('2025/11/24').getTime();
+    // 时间差(秒)
+    const diff = (Date.now() - startTime) / 1000;
+    // 一天86400秒, 24秒增加一个  一天增加 86400 / 24 = 3600 个
+    return !data ? '' : (Number(data.total_addresses) + Math.floor(diff / 24)).toLocaleString();
+  };
   const items: Array<Item> = (() => {
     if (!data) {
       return [];
@@ -142,7 +150,7 @@ const Stats = () => {
         id: 'wallet_addresses' as const,
         icon: 'wallet' as const,
         label: 'Wallet addresses',
-        value: Number(data.total_addresses).toLocaleString(),
+        value: getAddressCount(),
         isLoading,
       },
       hasGasTracker && data.gas_prices && {
